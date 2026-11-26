@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Theo Anold Gaopalelwe — Builder. Founder. Problem Solver.</title>
+  <meta name="description" content="Founder of AXIOMIQ Digital Innovations. BI & Data Analytics student. Building digital products for Botswana and beyond." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --void: #0a0a0f;
+      --cyan: #00f0ff;
+      --gold: #ffb800;
+      --offwhite: #f0f0f5;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--void);
+      color: var(--offwhite);
+      font-family: "Space Grotesk", sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    #bg-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -1;
+    }
+    .mono { font-family: "JetBrains Mono", monospace; }
+    .cyan { color: var(--cyan); }
+    .gold { color: var(--gold); }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      padding: 1rem 2rem;
+      background: rgba(10,10,15,0.7);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      z-index: 50;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    nav .logo { font-family: "JetBrains Mono", monospace; color: var(--cyan); font-weight: 600; letter-spacing: 2px; }
+    nav .links { display: flex; gap: 2rem; font-family: "JetBrains Mono", monospace; font-size: 0.75rem; }
+    nav .links a { color: rgba(240,240,245,0.6); text-decoration: none; transition: color 0.3s; }
+    nav .links a:hover { color: var(--cyan); }
+    @media (max-width: 768px) { nav .links { display: none; } }
+
+    section {
+      min-height: 100vh;
+      padding: 6rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .section-label {
+      font-family: "JetBrains Mono", monospace;
+      color: var(--cyan);
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      margin-bottom: 1rem;
+    }
+    h1 { font-size: clamp(2.5rem, 7vw, 5rem); font-weight: 700; line-height: 1.1; max-width: 900px; }
+    h2 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; margin-bottom: 2.5rem; }
+    h3 { font-size: 1.5rem; font-weight: 600; margin-bottom: 0.75rem; }
+    p.lead { font-size: clamp(1rem, 2vw, 1.25rem); color: rgba(240,240,245,0.7); max-width: 640px; margin-top: 1.5rem; }
+
+    .hero-tag { font-family: "JetBrains Mono", monospace; color: var(--cyan); font-size: 0.85rem; letter-spacing: 3px; margin-bottom: 1.5rem; }
+    .hero-btns { margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      padding: 0.85rem 1.75rem;
+      border-radius: 999px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+      display: inline-block;
+    }
+    .btn-primary { background: var(--cyan); color: var(--void); }
+    .btn-primary:hover { background: rgba(0,240,255,0.8); transform: translateY(-2px); }
+    .btn-outline { border: 1px solid rgba(0,240,255,0.4); color: var(--cyan); }
+    .btn-outline:hover { background: rgba(0,240,255,0.1); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+
+    .card {
+      padding: 2rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 1rem;
+      background: rgba(255,255,255,0.03);
+      transition: all 0.3s;
+    }
+    .card:hover { border-color: rgba(0,240,255,0.5); background: rgba(255,255,255,0.05); transform: translateY(-4px); }
+    .card .role { font-family: "JetBrains Mono", monospace; font-size: 0.7rem; color: var(--gold); letter-spacing: 2px; margin-bottom: 0.5rem; }
+    .card p { color: rgba(240,240,245,0.6); font-size: 0.9rem; }
+
+    .project-card { position: relative; }
+    .project-card:hover { border-color: rgba(255,184,0,0.5); }
+    .project-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; gap: 1rem; }
+    .tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .tag-live { background: rgba(0,240,255,0.15); color: var(--cyan); }
+    .tag-dev { background: rgba(255,184,0,0.15); color: var(--gold); }
+    .stack { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .stack span {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      padding: 0.25rem 0.6rem;
+      background: rgba(255,255,255,0.05);
+      border-radius: 0.3rem;
+      color: rgba(240,240,245,0.5);
+    }
+
+    .skills { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .skills span {
+      padding: 0.7rem 1.4rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 999px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.85rem;
+      color: rgba(240,240,245,0.7);
+      transition: all 0.3s;
+      cursor: default;
+    }
+    .skills span:hover { border-color: rgba(0,240,255,0.5); color: var(--cyan); background: rgba(0,240,255,0.05); }
+
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 2rem; }
+    .contact-card {
+      padding: 1.5rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 1rem;
+      text-decoration: none;
+      transition: all 0.3s;
+      display: block;
+    }
+    .contact-card:hover { border-color: rgba(0,240,255,0.5); background: rgba(0,240,255,0.05); }
+    .contact-card .label { font-family: "JetBrains Mono", monospace; font-size: 0.7rem; color: var(--gold); margin-bottom: 0.5rem; }
+    .contact-card .value { color: rgba(240,240,245,0.7); font-size: 0.9rem; transition: color 0.3s; word-break: break-all; }
+    .contact-card:hover .value { color: var(--cyan); }
+
+    .about-text p { color: rgba(240,240,245,0.7); font-size: 1.1rem; margin-bottom: 1.5rem; max-width: 720px; }
+
+    .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 768px) {
+      section { padding: 4rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="bg-canvas"></canvas>
+
+  <nav>
+    <span class="logo">TA // G</span>
+    <div class="links">
+      <a href="#ventures">Ventures</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-tag">// BOTSWANA · BUILDER · FOUNDER</div>
+    <h1>Theo Anold <span class="cyan">Gaopalelwe</span></h1>
+    <p class="lead">
+      I build digital products that solve real problems in Botswana and beyond.
+      Founder of AXIOMIQ Digital Innovations. BI & Data Analytics student at BSBS.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-primary">See My Work</a>
+      <a href="#contact" class="btn btn-outline">Get In Touch</a>
+    </div>
+  </section>
+
+  <!-- VENTURES -->
+  <section id="ventures">
+    <div class="section-label fade-in">01 // VENTURES</div>
+    <h2 class="fade-in">What I'm Building.</h2>
+    <div class="grid-3">
+      <div class="card fade-in">
+        <div class="role">FOUNDER</div>
+        <h3>AXIOMIQ Digital Innovations</h3>
+        <p>Digital products—websites, apps, and systems that solve real problems.</p>
+      </div>
+      <div class="card fade-in">
+        <div class="role">CO-FOUNDER</div>
+        <h3>F.L.O.W</h3>
+        <p>Tech venture collaborating to maximize market share.</p>
+      </div>
+      <div class="card fade-in">
+        <div class="role">CO-FOUNDER</div>
+        <h3>M.A.L Tech & Consultancy</h3>
+        <p>Consultancy firm built for international scale.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-label fade-in">02 // PROJECTS</div>
+    <h2 class="fade-in">Shipped. Building. Shipping Next.</h2>
+    <div class="grid-2">
+      <div class="card project-card fade-in">
+        <div class="project-header">
+          <h3>PulaTrack</h3>
+          <span class="tag tag-live">Flagship · Live</span>
+        </div>
+        <p>Smart money tracking for Batswana. BWP currency integration, spending insights, and a user-first interface designed for Botswana's financial context.</p>
+        <div class="stack">
+          <span>Python</span><span>Tailwind</span><span>Charts</span><span>BWP API</span>
+        </div>
+      </div>
+      <div class="card project-card fade-in">
+        <div class="project-header">
+          <h3>Jack's Gym — App 1</h3>
+          <span class="tag tag-dev">In Development</span>
+        </div>
+        <p>Custom fitness platform for Jack's Gym, streamlining member experience and operations.</p>
+        <div class="stack">
+          <span>React</span><span>Tailwind</span><span>API</span>
+        </div>
+      </div>
+      <div class="card project-card fade-in">
+        <div class="project-header">
+          <h3>Jack's Gym — App 2</h3>
+          <span class="tag tag-dev">In Development</span>
+        </div>
+        <p>Second application for Jack's Gym, focused on gym operations and management.</p>
+        <div class="stack">
+          <span>React</span><span>Tailwind</span><span>API</span>
+        </div>
+      </div>
+      <div class="card project-card fade-in">
+        <div class="project-header">
+          <h3>FlowDrive</h3>
+          <span class="tag tag-dev">In Development</span>
+        </div>
+        <p>A social marketplace for vehicles. Facebook for cars—connecting buyers, sellers, and enthusiasts.</p>
+        <div class="stack">
+          <span>React</span><span>Node</span><span>API</span>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top: 3rem; text-align: center;">
+      <a href="https://github.com/YOUR_USERNAME" target="_blank" rel="noreferrer" class="btn btn-outline mono" style="font-size: 0.85rem;">
+        View GitHub →
+      </a>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-label fade-in">03 // TOOLKIT</div>
+    <h2 class="fade-in">Tools of the Trade.</h2>
+    <div class="skills fade-in">
+      <span>Python</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Tailwind</span>
+      <span>Tableau</span><span>Power BI</span><span>Excel</span><span>VS Code</span><span>PyCharm</span>
+      <span>GitHub</span><span>Cloudflare</span><span>Namecheap</span>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-label fade-in">04 // ABOUT</div>
+    <h2 class="fade-in">The Builder.</h2>
+    <div class="about-text fade-in">
+      <p>I'm a third-year Business Intelligence & Data Analytics student at Botswana School of Business Sciences (BSBS). But the classroom is only half the story.</p>
+      <p>I founded <span class="cyan">AXIOMIQ Digital Innovations</span>, a tech company that builds digital products—websites, apps, and systems. I'm also a co-founder at <span class="cyan">F.L.O.W</span> and at <span class="cyan">M.A.L Tech & Consultancy</span>, both built for scale and collaboration.</p>
+      <p>I build models. I build systems. I build websites and apps. I solve real-life problems with technology. That's not a tagline—it's the pattern of everything I've done.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-label fade-in">05 // CONTACT</div>
+    <h2 class="fade-in">Let's Build Something.</h2>
+    <p class="lead fade-in">Open to collaborations, clients, and conversations about tech in Botswana and beyond.</p>
+    <div class="contact-grid fade-in">
+      <a href="https://github.com/YOUR_USERNAME" target="_blank" rel="noreferrer" class="contact-card">
+        <div class="label">GITHUB</div>
+        <div class="value">github.com/YOUR_USERNAME</div>
+      </a>
+      <a href="mailto:your.email@example.com" class="contact-card">
+        <div class="label">EMAIL</div>
+        <div class="value">your.email@example.com</div>
+      </a>
+      <a href="https://linkedin.com/in/YOUR_USERNAME" target="_blank" rel="noreferrer" class="contact-card">
+        <div class="label">LINKEDIN</div>
+        <div class="value">linkedin.com/in/YOUR_USERNAME</div>
+      </a>
+    </div>
+  </section>
+
+  <script>
+    // === 3D SCENE ===
+    const canvas = document.getElementById("bg-canvas");
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 1000);
+    camera.position.z = 8;
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    // Lights
+    scene.add(new THREE.AmbientLight(0xffffff, 0.3));
+    const dirLight = new THREE.DirectionalLight(0x00f0ff, 1.2);
+    dirLight.position.set(5, 5, 5);
+    scene.add(dirLight);
+    const pointLight = new THREE.PointLight(0xffb800, 0.6);
+    pointLight.position.set(-5, -5, -5);
+    scene.add(pointLight);
+
+    // Central wireframe icosahedron
+    const coreGeo = new THREE.IcosahedronGeometry(1.6, 1);
+    const coreMat = new THREE.MeshStandardMaterial({
+      color: 0x00f0ff,
+      emissive: 0x00f0ff,
+      emissiveIntensity: 0.6,
+      wireframe: true,
+    });
+    const core = new THREE.Mesh(coreGeo, coreMat);
+    scene.add(core);
+
+    // Inner glow
+    const glowGeo = new THREE.IcosahedronGeometry(1.2, 1);
+    const glowMat = new THREE.MeshBasicMaterial({
+      color: 0xffb800,
+      transparent: true,
+      opacity: 0.15,
+    });
+    const glow = new THREE.Mesh(glowGeo, glowMat);
+    scene.add(glow);
+
+    // Orbiting ring
+    const ringGeo = new THREE.TorusGeometry(3, 0.02, 16, 100);
+    const ringMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.4 });
+    const ring = new THREE.Mesh(ringGeo, ringMat);
+    ring.rotation.x = Math.PI / 2;
+    scene.add(ring);
+
+    // Particles
+    const particleCount = 800;
+    const positions = new Float32Array(particleCount * 3);
+    for (let i = 0; i < particleCount; i++) {
+      const r = 4 + Math.random() * 4;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+      positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+      positions[i * 3 + 2] = r * Math.cos(phi);
+    }
+    const particleGeo = new THREE.BufferGeometry();
+    particleGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    const particleMat = new THREE.PointsMaterial({
+      color: 0xffb800,
+      size: 0.03,
+      transparent: true,
+      depthWrite: false,
+    });
+    const particles = new THREE.Points(particleGeo, particleMat);
+    scene.add(particles);
+
+    // Scroll-driven camera
+    let scrollY = 0;
+    window.addEventListener("scroll", () => {
+      scrollY = window.scrollY;
+    });
+
+    // Animation loop
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const delta = clock.getDelta();
+      const t = clock.getElapsedTime();
+
+      core.rotation.y += delta * 0.15;
+      core.rotation.x += delta * 0.05;
+      glow.rotation.y -= delta * 0.1;
+      ring.rotation.z += delta * 0.1;
+      particles.rotation.y += delta * 0.02;
+
+      // Scroll-driven camera movement
+      const maxScroll = document.body.scrollHeight - window.innerHeight;
+      const scrollProgress = maxScroll > 0 ? scrollY / maxScroll : 0;
+      camera.position.x = Math.sin(scrollProgress * Math.PI * 2) * 3;
+      camera.position.y = -scrollProgress * 4;
+      camera.position.z = 8 - scrollProgress * 2;
+      camera.lookAt(0, -scrollProgress * 2, 0);
+
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // Resize
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // === FADE-IN ON SCROLL ===
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add("visible");
+        });
+      },
+      { threshold: 0.15 }
+    );
+    document.querySelectorAll(".fade-in").forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
